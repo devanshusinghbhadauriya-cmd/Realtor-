@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Anna Egler Real Estate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FBF9F5;
+      --card: #FFFFFF;
+      --text: #1C1B18;
+      --muted: #66625A;
+      --accent: #A68446;
+      --border: #E8E2D7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px 60px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: 32px; }
+    .btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-dark { background: var(--text); color: #fff; }
+    .btn-gold { background: var(--accent); color: #fff; }
+    .btn-red { background: #FDF0EE; color: #B42318; padding: 6px 12px; font-size: 12px; }
+    .grid { display: grid; grid-template-columns: 390px 1fr; gap: 24px; align-items: start; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    h2 { font-family: 'Cormorant Garamond', serif; font-size: 24px; margin-bottom: 14px; }
+    .fg { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; color: var(--muted); }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Anna Egler — Admin Panel</h1>
+        <p style="font-size:13px; color:var(--muted);">Add multi-photo listings, sold customer stories &amp; manage live leads.</p>
+      </div>
+      <a href="index.html" class="btn btn-dark">← View Live Website</a>
+    </header>
+
+    <div class="grid">
+      <!-- Add Listing Form -->
+      <div class="card">
+        <h2>Add New Listing</h2>
+        <form id="addListingForm">
+          <div class="fg">
+            <label>Property Title</label>
+            <input type="text" id="pTitle" required placeholder="e.g. Modern Coastal Pool Home" />
+          </div>
+          <div class="fg">
+            <label>Price (e.g. $549,000)</label>
+            <input type="text" id="pPrice" required placeholder="$549,000" />
+          </div>
+          <div class="fg">
+            <label>Location / Area</label>
+            <input type="text" id="pLoc" required placeholder="Cape Coral, FL" />
+          </div>
+          <div class="fg row">
+            <div><label>Beds</label><input type="number" id="pBeds" required value="3" /></div>
+            <div><label>Baths</label><input type="number" id="pBaths" required value="2" /></div>
+            <div><label>Sq Ft</label><input type="text" id="pSqft" required placeholder="2,140" /></div>
+          </div>
+          <div class="fg">
+            <label>Category</label>
+            <select id="pCat">
+              <option value="New Listing">New Listing</option>
+              <option value="Open House">Open House</option>
+              <option value="Sold">Sold</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Photo URLs (comma-separated for gallery)</label>
+            <textarea id="pImgs" rows="3" required placeholder="https://image1.jpg, https://image2.jpg, https://image3.jpg"></textarea>
+          </div>
+          <div class="fg">
+            <label>Description</label>
+            <textarea id="pDesc" rows="2" placeholder="Highlight key rooms, pool, location..."></textarea>
+          </div>
+          <div class="fg">
+            <label>Happy Customer Name (Optional - for Sold)</label>
+            <input type="text" id="pBuyerName" placeholder="e.g. Jessica L. — Closed in 24 Days" />
+          </div>
+          <div class="fg">
+            <label>Customer Photo URL (Optional)</label>
+            <input type="url" id="pBuyerPhoto" placeholder="https://..." />
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center; padding:12px;">+ Publish Listing</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Incoming Leads</h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone / Email</th>
+                  <th>Interest</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="leadsBody">
+                <tr><td colspan="4" style="color:var(--muted);">Loading leads...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Custom Published Listings</h2>
+          <div id="adminListings">Loading listings...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue, push, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCnPUIZxm--XvByC4X40Ipws28_n2Otg2Q",
+      authDomain: "easy-bites-9a0e0.firebaseapp.com",
+      databaseURL: "https://easy-bites-9a0e0-default-rtdb.firebaseio.com",
+      projectId: "easy-bites-9a0e0",
+      storageBucket: "easy-bites-9a0e0.firebasestorage.app",
+      messagingSenderId: "46212939964",
+      appId: "1:46212939964:web:71f01b5b2cbceecf5690b9",
+      measurementId: "G-CYS33K1M1P"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    document.getElementById("addListingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawImgs = document.getElementById("pImgs").value.split(",").map(s => s.trim()).filter(Boolean);
+      const priceStr = document.getElementById("pPrice").value.trim();
+      const item = {
+        title: document.getElementById("pTitle").value.trim(),
+        price: priceStr,
+        priceNum: parseInt(priceStr.replace(/[^0-9]/g, ""), 10) || 0,
+        location: document.getElementById("pLoc").value.trim(),
+        beds: document.getElementById("pBeds").value,
+        baths: document.getElementById("pBaths").value,
+        sqft: document.getElementById("pSqft").value.trim(),
+        category: document.getElementById("pCat").value,
+        images: rawImgs,
+        description: document.getElementById("pDesc").value.trim(),
+        buyerName: document.getElementById("pBuyerName").value.trim(),
+        buyerPhoto: document.getElementById("pBuyerPhoto").value.trim()
+      };
+      await push(ref(db, "realtor_listings"), item);
+      e.target.reset();
+      alert("Listing published live!");
+    });
+
+    onValue(ref(db, "realtor_leads"), (snap) => {
+      const tbody = document.getElementById("leadsBody");
+      const data = snap.val();
+      if (!data) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">No leads yet. Submit the form on index.html to test!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = Object.entries(data).reverse().map(([id, lead]) => `
+        <tr>
+          <td><strong>${lead.name}</strong><br><span style="font-size:11px;color:var(--muted);">${lead.createdAt || ''}</span></td>
+          <td>${lead.phone}<br><span style="font-size:12px;color:var(--muted);">${lead.email}</span></td>
+          <td>${lead.interest}<br><span style="font-size:11px;color:var(--muted);">${lead.message || ''}</span></td>
+          <td><button class="btn btn-red" onclick="window.delLead('${id}')">Delete</button></td>
+        </tr>
+      `).join("");
+    });
+
+    onValue(ref(db, "realtor_listings"), (snap) => {
+      const box = document.getElementById("adminListings");
+      const data = snap.val();
+      if (!data) {
+        box.innerHTML = `<p style="font-size:13px; color:var(--muted);">No custom listings added yet (website is showing 6 rich demo homes).</p>`;
+        return;
+      }
+      box.innerHTML = Object.entries(data).reverse().map(([id, item]) => `
+        <div class="item-row">
+          <div>
+            <strong>${item.title}</strong> — ${item.price}<br>
+            <span style="font-size:12px; color:var(--muted);">${item.location} · ${item.category} · ${(item.images || []).length} photos</span>
+          </div>
+          <button class="btn btn-red" onclick="window.delListing('${id}')">Delete</button>
+        </div>
+      `).join("");
+    });
+
+    window.delLead = (id) => remove(ref(db, "realtor_leads/" + id));
+    window.delListing = (id) => remove(ref(db, "realtor_listings/" + id));
+  </script>
+</body>
+</html>

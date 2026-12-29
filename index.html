@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anna Egler | Southwest Florida REALTOR® — Bayport Lending</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #FBF9F5;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3EFE7;
+      --text-main: #1C1B18;
+      --text-muted: #66625A;
+      --accent: #A68446;
+      --accent-dark: #8C6E38;
+      --accent-soft: #F4EFE3;
+      --border: #E8E2D7;
+      --shadow-sm: 0 4px 20px rgba(28, 27, 24, 0.04);
+      --shadow-md: 0 12px 36px rgba(28, 27, 24, 0.08);
+      --shadow-lg: 0 24px 60px rgba(28, 27, 24, 0.18);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251, 249, 245, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--bg-card);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-top: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent-dark); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+    }
+    .btn-primary { background: var(--text-main); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--text-main); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent-dark); background: var(--accent-soft); }
+    .btn-gold { background: var(--accent); color: #fff; }
+    .btn-gold:hover { background: var(--accent-dark); }
+    .mobile-cta { display: none; }
+
+    /* Hero */
+    .hero { padding: 40px 0 52px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(166, 132, 70, 0.25);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 4.8vw, 56px);
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+    .hero h1 em { color: var(--accent-dark); font-style: italic; }
+    .hero-desc { font-size: 15px; color: var(--text-muted); max-width: 500px; margin-bottom: 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .hero-trust {
+      display: flex;
+      gap: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .trust-item strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .trust-item span {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Realtor Card */
+    .agent-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 26px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .agent-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 86px;
+      background: linear-gradient(135deg, #EFE9DC 0%, #E5DCC9 100%);
+    }
+    .avatar-ring {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 16px;
+      padding: 5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #DFC99B);
+      box-shadow: 0 10px 26px rgba(140, 110, 56, 0.22);
+    }
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: #EFE9DC;
+    }
+    .agent-card h3 { font-size: 28px; margin-bottom: 4px; }
+    .agent-role {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+    }
+    .agent-meta { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-muted); margin-bottom: 18px; }
+    .agent-quick-links { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      font-size: 12px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .icon-pill:hover { background: var(--accent); color: #fff; }
+
+    /* Sections */
+    .section { padding: 60px 0; }
+    .section-soft { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; }
+
+    /* Search & Filter Toolbar */
+    .search-toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr auto;
+      gap: 12px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      align-items: center;
+    }
+    .search-input, .search-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-main);
+      outline: none;
+    }
+    .search-input:focus, .search-select:focus { border-color: var(--accent); background: #fff; }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; align-items: center; }
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text-main); }
+    .filter-btn.active { background: var(--text-main); color: #fff; border-color: var(--text-main); }
+    .results-count { margin-left: auto; font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+    /* Listings Grid */
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .property-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .property-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .prop-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: #E9E4DA;
+    }
+    .prop-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .property-card:hover .prop-img-wrap img { transform: scale(1.05); }
+    .prop-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.95);
+      color: var(--text-main);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .prop-tag.sold { background: #1C1B18; color: #fff; }
+    .photo-count {
+      position: absolute;
+      bottom: 12px; right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(28,27,24,0.72);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+    .prop-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+    .prop-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .prop-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .prop-loc { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+    .prop-buyer-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-soft);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+    .prop-buyer-chip img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--accent);
+    }
+    .prop-specs {
+      display: flex;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: auto;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .view-hint { color: var(--accent-dark); font-weight: 700; font-size: 12px; }
+
+    /* Property Detail Modal (Popup) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(20, 19, 16, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 900px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-close {
+      position: sticky;
+      top: 14px;
+      float: right;
+      margin: 14px 14px -52px 0;
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.95);
+      color: var(--text-main);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-stage {
+      position: relative;
+      background: #1C1B18;
+      height: 380px;
+      overflow: hidden;
+    }
+    .gallery-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.9);
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .gallery-prev { left: 14px; }
+    .gallery-next { right: 14px; }
+    .gallery-thumbs {
+      display: flex;
+      gap: 10px;
+      padding: 12px 24px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .gallery-thumbs img {
+      width: 78px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      opacity: 0.7;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+    .gallery-thumbs img.active,
+    .gallery-thumbs img:hover { border-color: var(--accent); opacity: 1; }
+    .modal-content { padding: 24px 28px 30px; }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .modal-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--accent-dark);
+      line-height: 1;
+    }
+    .modal-specs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .modal-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 18px; }
+    .modal-buyer-box {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(166,132,70,0.3);
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+    .modal-buyer-box img {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+    }
+    .modal-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 18px;
+      margin-bottom: 22px;
+      font-size: 13px;
+    }
+    .modal-features div { display: flex; align-items: center; gap: 8px; color: var(--text-main); }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+
+    /* Dedicated Tour Booking Popup Modal */
+    .tour-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(20, 19, 16, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .tour-modal-backdrop.open { display: flex; }
+    .tour-modal-box {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 22px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: popIn 0.22s ease;
+    }
+    .tour-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tour-modal-close:hover { background: var(--accent-soft); }
+    .tour-prop-badge {
+      display: none;
+      background: var(--accent-soft);
+      border: 1px solid rgba(166,132,70,0.3);
+      color: var(--accent-dark);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* Reviews / Happy Customers */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .stars { color: var(--accent); font-size: 15px; letter-spacing: 2px; margin-bottom: 10px; }
+    .review-text { font-size: 14px; color: var(--text-main); margin-bottom: 18px; line-height: 1.65; flex: 1; }
+    .reviewer-row { display: flex; align-items: center; gap: 12px; }
+    .reviewer-row img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+    }
+    .reviewer-name { font-weight: 700; font-size: 13px; }
+    .reviewer-meta { font-size: 12px; color: var(--text-muted); }
+
+    /* Contact Form */
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--accent); background: #fff;
+    }
+
+    .phone-hint {
+      display: block;
+      font-size: 11px;
+      margin-top: 4px;
+      min-height: 14px;
+      font-weight: 500;
+    }
+    .phone-hint.err { color: #b91c1c; }
+    .phone-hint.ok { color: #1f5b35; }
+
+    .toast-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #EAF5EE;
+      color: #1F5B35;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer { padding: 36px 0; border-top: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--text-muted); }
+    .footer-links { display: flex; justify-content: center; gap: 20px; margin: 12px 0; }
+    .footer-links a:hover { color: var(--accent-dark); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+      .search-toolbar { grid-template-columns: 1fr 1fr; }
+      .listings-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .agent-card { max-width: 440px; margin: 0 auto; width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .mobile-cta { display: inline-flex; padding: 9px 16px; font-size: 12px; }
+      .hero { padding: 22px 0 38px; }
+      .hero-grid { display: flex; flex-direction: column-reverse; gap: 22px; }
+      .hero h1 { font-size: 35px; text-align: center; }
+      .hero-desc { text-align: center; margin: 0 auto 22px; }
+      .hero-badge { display: table; margin: 0 auto 14px; }
+      .hero-actions { justify-content: center; }
+      .hero-trust { justify-content: space-around; text-align: center; gap: 10px; }
+      .search-toolbar, .listings-grid, .reviews-grid, .form-row, .modal-features { grid-template-columns: 1fr; }
+      .results-count { margin-left: 0; width: 100%; }
+      .gallery-stage { height: 240px; }
+      .modal-content { padding: 18px 18px 24px; }
+      .section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo">
+        <div class="logo-mark">AE</div>
+        <div class="brand-text">
+          <span class="brand-name">Anna Egler</span>
+          <span class="brand-sub">REALTOR® · SW Florida</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#listings">Search Homes</a>
+        <a href="#reviews">Happy Customers</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="btn btn-primary" id="navTourBtn">Book a Call</button>
+      </div>
+      <a href="tel:2393397903" class="btn btn-primary mobile-cta">Call Now</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">Bayport Lending · Southwest Florida</span>
+        <h1>Find Your Next <em>Coastal Home</em> With Confidence.</h1>
+        <p class="hero-desc">
+          Search active and recently sold homes across Cape Coral, Fort Myers, Naples, and Estero — with full photo galleries and direct guidance from Anna.
+        </p>
+        <div class="hero-actions">
+          <a href="#listings" class="btn btn-primary">Browse Listings</a>
+          <button type="button" class="btn btn-outline" id="heroTourBtn">Schedule a Tour</button>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><strong>SWFL</strong><span>Local Specialist</span></div>
+          <div class="trust-item"><strong>Bayport</strong><span>Lending Partner</span></div>
+          <div class="trust-item"><strong>5.0 ★</strong><span>Client Focus</span></div>
+        </div>
+      </div>
+
+      <!-- Realtor Circular Spotlight Card (Real Photo Embedded!) -->
+      <div class="agent-card">
+        <div class="avatar-ring">
+          <img src="data:image/jpeg;base64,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" alt="Anna Egler REALTOR" />
+        </div>
+        <h3>Anna Egler</h3>
+        <div class="agent-role">REALTOR® · Bayport Lending</div>
+        <div class="agent-meta">
+          <span>📍 Serving Southwest Florida</span>
+          <span>📞 (239) 339-7903</span>
+          <span>✉️ annaswflrealestate@gmail.com</span>
+        </div>
+        <div class="agent-quick-links">
+          <a href="tel:2393397903" class="icon-pill">📞 Call</a>
+          <a href="mailto:annaswflrealestate@gmail.com" class="icon-pill">✉️ Email</a>
+          <a href="https://instagram.com/annaswflrealtor" target="_blank" class="icon-pill">📸 Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Listings Section with Search Bar + Price/Area Filters -->
+  <section id="listings" class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Interactive Property Search</span>
+          <h2>Explore Southwest Florida Homes</h2>
+        </div>
+      </div>
+
+      <!-- Live Search Bar -->
+      <div class="search-toolbar" style="grid-template-columns: 1fr auto;">
+        <input type="text" id="searchKeyword" class="search-input" placeholder="Search by area, neighborhood, or title (e.g. Cape Coral, Pool, Naples)..." />
+        <button id="resetFilters" class="btn btn-outline" style="padding:10px 22px;">Reset</button>
+      </div>
+
+      <!-- Status Filter Tabs -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Listings</button>
+        <button class="filter-btn" data-filter="New Listing">New Listings</button>
+        <button class="filter-btn" data-filter="Open House">Open House</button>
+        <button class="filter-btn" data-filter="Sold">Sold Listings</button>
+        <span class="results-count" id="resultsCount">Showing 6 properties</span>
+      </div>
+
+      <div class="listings-grid" id="listingsContainer"></div>
+    </div>
+  </section>
+
+  <!-- Happy Customers Section with Photos -->
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Real Stories</span>
+          <h2>Happy Customers</h2>
+        </div>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Anna helped us find our dream pool home in Cape Coral and walked us through every step with Bayport Lending. Zero stress from tour to closing."</p>
+          <div class="reviewer-row">
+            <img src="https://images.unsplash.com/photo-1522556189639-b150ed9c4330?auto=format&fit=crop&w=200&q=80" alt="Mark & Sarah" />
+            <div>
+              <div class="reviewer-name">Sarah &amp; Mark T.</div>
+              <div class="reviewer-meta">Closed in Cape Coral, FL</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Her market knowledge in Fort Myers saved us thousands. She negotiated hard and kept communication crystal clear every single day."</p>
+          <div class="reviewer-row">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" alt="David R." />
+            <div>
+              <div class="reviewer-name">David R.</div>
+              <div class="reviewer-meta">Closed in Fort Myers, FL</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"We relocated to Naples from out of state and Anna handled video tours, inspections, and closing seamlessly. Truly the best in SWFL."</p>
+          <div class="reviewer-row">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80" alt="Jessica L." />
+            <div>
+              <div class="reviewer-name">Jessica L.</div>
+              <div class="reviewer-meta">Closed in Naples, FL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section section-soft">
+    <div class="container contact-grid">
+      <div>
+        <span class="eyebrow">Let's Connect</span>
+        <h2 style="font-size:clamp(30px, 3.8vw, 42px); line-height:1.12; margin-bottom:14px;">Ready to Tour a Home in SWFL?</h2>
+        <p style="color:var(--text-muted); font-size:15px; margin-bottom:22px;">
+          Click any listing above to schedule a private showing, or send a quick message below for active listings and Bayport Lending options.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:14px; font-weight:500;">
+          <div>📞 <a href="tel:2393397903" style="color:var(--accent-dark); font-weight:600;">239.339.7903</a></div>
+          <div>✉️ <a href="mailto:annaswflrealestate@gmail.com" style="color:var(--accent-dark); font-weight:600;">annaswflrealestate@gmail.com</a></div>
+          <div>📍 Serving Southwest Florida</div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <form id="leadForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="leadName">Full Name</label>
+              <input type="text" id="leadName" required placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label for="leadPhone">Phone Number (10 digits)</label>
+              <input type="tel" id="leadPhone" required inputmode="numeric" maxlength="14" placeholder="(239) 555-0199" />
+              <span class="phone-hint" id="leadPhoneHint"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="leadEmail">Email Address</label>
+              <input type="email" id="leadEmail" required placeholder="john@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="leadInterest">I'm Interested In</label>
+              <select id="leadInterest">
+                <option value="Buying a Home">Buying a Home</option>
+                <option value="Schedule Private Tour">Schedule Private Tour</option>
+                <option value="Selling a Home">Selling a Home</option>
+                <option value="Bayport Lending Info">Bayport Lending Info</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="leadMessage">Message / Property Name</label>
+            <textarea id="leadMessage" rows="3" placeholder="Tell me which home or neighborhood interests you..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%; padding:14px;">Send Inquiry</button>
+          <div id="toastMsg" class="toast-msg">✅ Thank you! Anna will reach out to you shortly.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Property Detail Modal (Popup with Multi-Image Gallery & Happy Buyer Photo) -->
+  <div class="modal-backdrop" id="propertyModal">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Close popup">&times;</button>
+      <div class="gallery-stage">
+        <img id="modalMainImg" src="" alt="Property photo" />
+        <button class="gallery-nav gallery-prev" id="prevImg" aria-label="Previous photo">‹</button>
+        <button class="gallery-nav gallery-next" id="nextImg" aria-label="Next photo">›</button>
+      </div>
+      <div class="gallery-thumbs" id="modalThumbs"></div>
+      <div class="modal-content">
+        <div class="modal-top">
+          <div>
+            <span class="eyebrow" id="modalCategory">New Listing</span>
+            <h2 id="modalTitle" style="font-size:32px; line-height:1.12;">Property Title</h2>
+            <div id="modalLoc" style="font-size:14px; color:var(--text-muted); margin-top:4px;">📍 Location</div>
+          </div>
+          <div class="modal-price" id="modalPrice">$0</div>
+        </div>
+
+        <div class="modal-specs-bar" id="modalSpecs"></div>
+
+        <!-- Shown automatically for Sold listings with happy customer photo -->
+        <div class="modal-buyer-box" id="modalBuyerBox">
+          <img id="modalBuyerImg" src="" alt="Happy Buyer" />
+          <div>
+            <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--accent-dark); letter-spacing:0.08em;">Happy Homeowners</div>
+            <div id="modalBuyerName" style="font-weight:700; font-size:15px;"></div>
+            <div id="modalBuyerQuote" style="font-size:13px; color:var(--text-muted); margin-top:2px;"></div>
+          </div>
+        </div>
+
+        <p class="modal-desc" id="modalDesc"></p>
+
+        <h4 style="font-size:13px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;">Home Highlights</h4>
+        <div class="modal-features" id="modalFeatures"></div>
+
+        <div class="modal-actions">
+          <button class="btn btn-gold" id="modalTourBtn">Schedule a Private Tour</button>
+          <a href="tel:2393397903" class="btn btn-outline">📞 Call Anna: (239) 339-7903</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Dedicated Tour / Call Booking Popup Modal -->
+  <div class="tour-modal-backdrop" id="tourModal">
+    <div class="tour-modal-box" role="dialog" aria-modal="true" aria-labelledby="tourModalHeading">
+      <button type="button" class="tour-modal-close" id="tourModalClose" aria-label="Close popup">&times;</button>
+      <span class="eyebrow">Private Showing</span>
+      <h2 id="tourModalHeading" style="font-size:30px; line-height:1.12; margin-bottom:6px;">Schedule a Tour</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Enter your details below and Anna will reach out to confirm your preferred time.</p>
+      <div class="tour-prop-badge" id="tourPropBadge"></div>
+      <form id="tourModalForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tName">Full Name</label>
+            <input type="text" id="tName" required placeholder="John Doe" />
+          </div>
+          <div class="form-group">
+            <label for="tPhone">Phone Number (10 digits)</label>
+            <input type="tel" id="tPhone" required inputmode="numeric" maxlength="14" placeholder="(239) 555-0199" />
+            <span class="phone-hint" id="tPhoneHint"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tEmail">Email Address</label>
+            <input type="email" id="tEmail" required placeholder="john@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="tInterest">Request Type</label>
+            <select id="tInterest">
+              <option value="Schedule Private Tour">Schedule Private Tour</option>
+              <option value="Book a Call">Book a Call</option>
+              <option value="Buying a Home">Buying a Home</option>
+              <option value="Bayport Lending Info">Bayport Lending Info</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="tArea">Which Area Do You Want to Tour? *</label>
+          <input type="text" id="tArea" required placeholder="e.g. Cape Coral, Fort Myers, Naples..." />
+        </div>
+        <div class="form-group">
+          <label for="tMessage">Preferred Date / Message</label>
+          <textarea id="tMessage" rows="3" placeholder="e.g. Available this Saturday afternoon..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%; padding:13px;">Confirm Tour Request</button>
+        <div id="tourToastMsg" class="toast-msg">✅ Request received! Anna will contact you shortly.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="brand-name" style="font-size:18px; margin-bottom:4px;">Anna Egler | REALTOR®</div>
+      <div style="font-size:12px;">Bayport Lending · Southwest Florida</div>
+      <div class="footer-links">
+        <a href="#listings">Listings</a>
+        <a href="#reviews">Happy Customers</a>
+        <a href="https://instagram.com/annaswflrealtor" target="_blank">Instagram</a>
+        <a href="admin.html">Agent Admin</a>
+      </div>
+      <div style="font-size:11px; margin-top:10px; opacity:0.8;">© 2026 Anna Egler Real Estate. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Firebase + Interactive Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCnPUIZxm--XvByC4X40Ipws28_n2Otg2Q",
+      authDomain: "easy-bites-9a0e0.firebaseapp.com",
+      databaseURL: "https://easy-bites-9a0e0-default-rtdb.firebaseio.com",
+      projectId: "easy-bites-9a0e0",
+      storageBucket: "easy-bites-9a0e0.firebasestorage.app",
+      messagingSenderId: "46212939964",
+      appId: "1:46212939964:web:71f01b5b2cbceecf5690b9",
+      measurementId: "G-CYS33K1M1P"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Rich sample listings with multiple photos & happy customer images on Sold listings
+    const sampleListings = [
+      {
+        title: "Modern Coastal Pool Home",
+        price: "$549,000",
+        priceNum: 549000,
+        location: "Cape Coral, FL",
+        area: "Cape Coral",
+        beds: 3, baths: 2, sqft: "2,140",
+        yearBuilt: "2023",
+        category: "New Listing",
+        description: "Move-in ready Southwest Florida oasis featuring a heated saltwater pool, open-concept chef's kitchen with quartz countertops, hurricane-impact windows, and a spacious screened lanai built for sunset entertaining.",
+        features: ["Heated Saltwater Pool", "Quartz Chef Kitchen", "Impact Glass Windows", "2-Car Garage", "Screened Lanai", "Smart Thermostat"],
+        images: [
+          "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80"
+        ]
+      },
+      {
+        title: "Bright Family Residence",
+        price: "$425,000",
+        priceNum: 425000,
+        location: "Fort Myers, FL",
+        area: "Fort Myers",
+        beds: 3, baths: 2, sqft: "1,890",
+        yearBuilt: "2021",
+        category: "Open House",
+        description: "Tucked inside a quiet Fort Myers neighborhood near top schools and shopping. Features vaulted ceilings, tile flooring throughout, a large fenced backyard, and a split-bedroom layout for privacy.",
+        features: ["Fenced Backyard", "Vaulted Ceilings", "Stainless Appliances", "Split Floor Plan", "Near Top Schools", "Low HOA Fees"],
+        images: [
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1000&q=80"
+        ]
+      },
+      {
+        title: "Sunlit Palm Retreat",
+        price: "$685,000",
+        priceNum: 685000,
+        location: "Naples, FL",
+        area: "Naples",
+        beds: 4, baths: 3, sqft: "2,560",
+        yearBuilt: "2022",
+        category: "Sold",
+        buyerName: "Jessica L. — Closed in 24 Days",
+        buyerQuote: '"Anna handled everything seamlessly from our first video tour to closing day in Naples."',
+        buyerPhoto: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80",
+        description: "Luxury Naples living minutes from Gulf beaches. Boasts soaring tray ceilings, a designer outdoor kitchen, resort-style pool deck, and private primary suite overlooking lush palm landscaping.",
+        features: ["Outdoor Summer Kitchen", "Resort Pool Deck", "Minutes to Beaches", "Walk-In Pantry", "Spa Primary Bath", "Private Cul-de-sac"],
+        images: [
+          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1000&q=80"
+        ]
+      },
+      {
+        title: "Gulf-Access Waterfront Villa",
+        price: "$795,000",
+        priceNum: 795000,
+        location: "Cape Coral, FL",
+        area: "Cape Coral",
+        beds: 4, baths: 3, sqft: "2,780",
+        yearBuilt: "2024",
+        category: "New Listing",
+        description: "Brand-new waterfront villa with direct Gulf access and private composite boat dock. Enjoy expansive water views, pocket sliding glass doors, and effortless indoor-outdoor coastal living.",
+        features: ["Direct Gulf Access", "Private Boat Dock", "Pocket Sliding Doors", "Infinity Edge Pool", "3-Car Garage", "Tile Roof"],
+        images: [
+          "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=80"
+        ]
+      },
+      {
+        title: "Estero Preserve Courtyard Home",
+        price: "$498,000",
+        priceNum: 498000,
+        location: "Estero, FL",
+        area: "Estero",
+        beds: 3, baths: 2, sqft: "2,010",
+        yearBuilt: "2020",
+        category: "Sold",
+        buyerName: "Sarah & Mark T. — Happy Buyers",
+        buyerQuote: '"We fell in love with the courtyard privacy and Anna made closing super smooth!"',
+        buyerPhoto: "https://images.unsplash.com/photo-1522556189639-b150ed9c4330?auto=format&fit=crop&w=200&q=80",
+        description: "Serene preserve-view home in gated Estero community. Includes upgraded granite kitchen, screened lanai, community clubhouse access, and quick drive to Coconut Point.",
+        features: ["Gated Community", "Preserve View", "Clubhouse & Pool", "Granite Counters", "New A/C Unit", "Minutes to Coconut Point"],
+        images: [
+          "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600573472592-401b489a3cdc?auto=format&fit=crop&w=1000&q=80"
+        ]
+      },
+      {
+        title: "Modern Farmhouse Bungalow",
+        price: "$389,000",
+        priceNum: 389000,
+        location: "Fort Myers, FL",
+        area: "Fort Myers",
+        beds: 3, baths: 2, sqft: "1,650",
+        yearBuilt: "2019",
+        category: "New Listing",
+        description: "Stylish and low-maintenance Fort Myers home with clean white interiors, warm wood accents, spacious kitchen island, and an oversized shaded patio.",
+        features: ["Kitchen Island", "No Flood Zone", "Oversized Patio", "Modern Fixtures", "Walk-In Closet", "Move-In Ready"],
+        images: [
+          "https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80",
+          "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=80"
+        ]
+      }
+    ];
+
+    let allListings = [...sampleListings];
+    let currentFilter = "all";
+    let activeGallery = [];
+    let activeImgIndex = 0;
+
+    function parsePriceNum(val, fallbackPriceStr) {
+      if (typeof val === "number" && !isNaN(val)) return val;
+      const digits = String(fallbackPriceStr || "").replace(/[^0-9]/g, "");
+      return parseInt(digits, 10) || 0;
+    }
+
+    function normalizeListing(item) {
+      const imgs = Array.isArray(item.images) && item.images.length
+        ? item.images
+        : (item.image ? [item.image] : ["https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"]);
+      return {
+        ...item,
+        images: imgs,
+        priceNum: parsePriceNum(item.priceNum, item.price),
+        area: item.area || (item.location || "").split(",")[0].trim(),
+        features: Array.isArray(item.features) && item.features.length ? item.features : ["Prime SWFL Location", "Modern Finishes", "Great Natural Light", "Move-In Ready"],
+        description: item.description || "Beautiful Southwest Florida property featuring modern finishes, open living areas, and easy access to local dining, schools, and Gulf beaches."
+      };
+    }
+
+    function renderListings() {
+      const container = document.getElementById("listingsContainer");
+      const keyword = document.getElementById("searchKeyword").value.trim().toLowerCase();
+
+      const filtered = allListings.filter(item => {
+        const matchTab = currentFilter === "all" || item.category === currentFilter;
+        const matchKeyword = !keyword ||
+          (item.title || "").toLowerCase().includes(keyword) ||
+          (item.location || "").toLowerCase().includes(keyword) ||
+          (item.description || "").toLowerCase().includes(keyword);
+        return matchTab && matchKeyword;
+      });
+
+      document.getElementById("resultsCount").textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'property' : 'properties'}`;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:40px 20px; background:#fff; border-radius:16px; border:1px solid var(--border); color:var(--text-muted);">No matching properties found. Try clearing your search or changing the price range.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item, idx) => `
+        <article class="property-card" data-idx="${idx}">
+          <div class="prop-img-wrap">
+            <img src="${item.images[0]}" alt="${item.title}" />
+            <span class="prop-tag ${item.category === 'Sold' ? 'sold' : ''}">${item.category || 'New Listing'}</span>
+            <span class="photo-count">📷 ${item.images.length}</span>
+          </div>
+          <div class="prop-body">
+            <div class="prop-price">${item.price}</div>
+            <div class="prop-title">${item.title}</div>
+            <div class="prop-loc">📍 ${item.location}</div>
+            ${item.buyerPhoto ? `
+              <div class="prop-buyer-chip">
+                <img src="${item.buyerPhoto}" alt="Happy Customer" />
+                <span><strong>${item.buyerName || 'Happy Buyer'}</strong></span>
+              </div>` : ''}
+            <div class="prop-specs">
+              <span>${item.beds} Beds · ${item.baths} Baths · ${item.sqft} Sq Ft</span>
+              <span class="view-hint">View Details →</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      container.querySelectorAll(".property-card").forEach(card => {
+        card.addEventListener("click", () => openModal(filtered[card.dataset.idx]));
+      });
+    }
+
+    function updateGalleryImage(idx) {
+      activeImgIndex = (idx + activeGallery.length) % activeGallery.length;
+      document.getElementById("modalMainImg").src = activeGallery[activeImgIndex];
+      document.querySelectorAll("#modalThumbs img").forEach((img, i) => {
+        img.classList.toggle("active", i === activeImgIndex);
+      });
+    }
+
+    function openModal(item) {
+      activeGallery = item.images;
+      document.getElementById("modalCategory").textContent = item.category || "New Listing";
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalLoc").textContent = "📍 " + item.location;
+      document.getElementById("modalPrice").textContent = item.price;
+      document.getElementById("modalDesc").textContent = item.description;
+      document.getElementById("modalSpecs").innerHTML = `
+        <span>🛏️ ${item.beds} Bedrooms</span>
+        <span>🛁 ${item.baths} Bathrooms</span>
+        <span>📐 ${item.sqft} Sq Ft</span>
+        ${item.yearBuilt ? `<span>🏗️ Built ${item.yearBuilt}</span>` : ''}
+      `;
+      document.getElementById("modalFeatures").innerHTML = item.features.map(f => `<div>✓ ${f}</div>`).join("");
+
+      const buyerBox = document.getElementById("modalBuyerBox");
+      if (item.buyerPhoto) {
+        buyerBox.style.display = "flex";
+        document.getElementById("modalBuyerImg").src = item.buyerPhoto;
+        document.getElementById("modalBuyerName").textContent = item.buyerName || "Happy Homeowners";
+        document.getElementById("modalBuyerQuote").textContent = item.buyerQuote || "";
+      } else {
+        buyerBox.style.display = "none";
+      }
+
+      const thumbs = document.getElementById("modalThumbs");
+      thumbs.innerHTML = activeGallery.map((url, i) => `<img src="${url}" alt="Photo ${i+1}" data-i="${i}" />`).join("");
+      thumbs.querySelectorAll("img").forEach(img => {
+        img.addEventListener("click", () => updateGalleryImage(Number(img.dataset.i)));
+      });
+      updateGalleryImage(0);
+
+      document.getElementById("modalTourBtn").onclick = () => {
+        closeModal();
+        openTourModal(item);
+      };
+
+      document.getElementById("propertyModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("propertyModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("propertyModal").addEventListener("click", (e) => {
+      if (e.target.id === "propertyModal") closeModal();
+    });
+    document.getElementById("prevImg").addEventListener("click", () => updateGalleryImage(activeImgIndex - 1));
+    document.getElementById("nextImg").addEventListener("click", () => updateGalleryImage(activeImgIndex + 1));
+
+    // Search & Filters Listeners
+    document.getElementById("searchKeyword").addEventListener("input", renderListings);
+    document.getElementById("resetFilters").addEventListener("click", () => {
+      document.getElementById("searchKeyword").value = "";
+      currentFilter = "all";
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "all"));
+      renderListings();
+    });
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderListings();
+      });
+    });
+
+    // Live Firebase Sync
+    onValue(ref(db, "realtor_listings"), (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        const liveItems = Object.values(data).reverse().map(normalizeListing);
+        allListings = [...liveItems, ...sampleListings.map(normalizeListing)];
+      } else {
+        allListings = sampleListings.map(normalizeListing);
+      }
+      renderListings();
+    }, () => {
+      allListings = sampleListings.map(normalizeListing);
+      renderListings();
+    });
+
+
+    // Dedicated Tour Popup Modal Controls
+    const tourModal = document.getElementById("tourModal");
+    function openTourModal(item = null, defaultInterest = "Schedule Private Tour") {
+      const badge = document.getElementById("tourPropBadge");
+      document.getElementById("tInterest").value = defaultInterest;
+      if (item) {
+        badge.style.display = "block";
+        badge.textContent = `🏡 ${item.title} · ${item.location} (${item.price})`;
+        document.getElementById("tArea").value = item.location || "";
+        document.getElementById("tMessage").value = `Hi Anna, I would love to schedule a private tour for "${item.title}" (${item.location} - ${item.price}).`;
+      } else {
+        badge.style.display = "none";
+        document.getElementById("tArea").value = "";
+        document.getElementById("tMessage").value = "";
+      }
+      document.getElementById("tourToastMsg").style.display = "none";
+      tourModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeTourModal() {
+      tourModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.getElementById("tourModalClose").addEventListener("click", closeTourModal);
+    tourModal.addEventListener("click", (e) => {
+      if (e.target.id === "tourModal") closeTourModal();
+    });
+    const heroTourBtn = document.getElementById("heroTourBtn");
+    if (heroTourBtn) heroTourBtn.addEventListener("click", () => openTourModal(null, "Schedule Private Tour"));
+    const navTourBtn = document.getElementById("navTourBtn");
+    if (navTourBtn) navTourBtn.addEventListener("click", () => openTourModal(null, "Book a Call"));
+
+
+    // Strict 10-digit US Phone Formatter & Live Validator
+    function attachPhoneValidator(inputId, hintId) {
+      const input = document.getElementById(inputId);
+      const hint = document.getElementById(hintId);
+      if (!input || !hint) return;
+      input.addEventListener("input", () => {
+        const digits = input.value.replace(/\D/g, "").slice(0, 10);
+        let formatted = digits;
+        if (digits.length > 6) {
+          formatted = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+        } else if (digits.length > 3) {
+          formatted = `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+        } else if (digits.length > 0) {
+          formatted = `(${digits}`;
+        }
+        input.value = formatted;
+        if (digits.length === 0) {
+          hint.textContent = "";
+          hint.className = "phone-hint";
+        } else if (digits.length < 10) {
+          hint.textContent = `Number incomplete — ${10 - digits.length} more digit${10 - digits.length === 1 ? "" : "s"} needed`;
+          hint.className = "phone-hint err";
+        } else {
+          hint.textContent = "✓ Valid 10-digit phone number";
+          hint.className = "phone-hint ok";
+        }
+      });
+    }
+    function isValidTenDigitPhone(val) {
+      return val.replace(/\D/g, "").length === 10;
+    }
+    attachPhoneValidator("tPhone", "tPhoneHint");
+    attachPhoneValidator("leadPhone", "leadPhoneHint");
+
+    // Tour Modal Form Submit to Firebase
+    document.getElementById("tourModalForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const phoneVal = document.getElementById("tPhone").value.trim();
+      if (!isValidTenDigitPhone(phoneVal)) {
+        const hint = document.getElementById("tPhoneHint");
+        hint.textContent = "Please enter a complete 10-digit phone number.";
+        hint.className = "phone-hint err";
+        document.getElementById("tPhone").focus();
+        return;
+      }
+      const areaVal = document.getElementById("tArea").value.trim();
+      const msgVal = document.getElementById("tMessage").value.trim();
+      const lead = {
+        name: document.getElementById("tName").value.trim(),
+        phone: phoneVal,
+        email: document.getElementById("tEmail").value.trim(),
+        interest: `${document.getElementById("tInterest").value} (${areaVal})`,
+        message: areaVal ? `Tour Area: ${areaVal}${msgVal ? " — " + msgVal : ""}` : msgVal,
+        createdAt: new Date().toLocaleString()
+      };
+      try {
+        await push(ref(db, "realtor_leads"), lead);
+        e.target.reset();
+        const toast = document.getElementById("tourToastMsg");
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.display = "none";
+          closeTourModal();
+        }, 2000);
+      } catch (err) {
+        alert("Could not submit inquiry right now. Please call (239) 339-7903.");
+      }
+    });
+
+    // Lead Form Submit
+    document.getElementById("leadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const phoneVal = document.getElementById("leadPhone").value.trim();
+      if (!isValidTenDigitPhone(phoneVal)) {
+        const hint = document.getElementById("leadPhoneHint");
+        hint.textContent = "Please enter a complete 10-digit phone number.";
+        hint.className = "phone-hint err";
+        document.getElementById("leadPhone").focus();
+        return;
+      }
+      const lead = {
+        name: document.getElementById("leadName").value.trim(),
+        phone: phoneVal,
+        email: document.getElementById("leadEmail").value.trim(),
+        interest: document.getElementById("leadInterest").value,
+        message: document.getElementById("leadMessage").value.trim(),
+        createdAt: new Date().toLocaleString()
+      };
+      try {
+        await push(ref(db, "realtor_leads"), lead);
+        e.target.reset();
+        const toast = document.getElementById("toastMsg");
+        toast.style.display = "block";
+        setTimeout(() => toast.style.display = "none", 5000);
+      } catch (err) {
+        alert("Could not submit inquiry right now. Please call (239) 339-7903.");
+      }
+    });
+  </script>
+</body>
+</html>
